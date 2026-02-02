@@ -1,0 +1,604 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* NORD Font Family */
+@font-face {
+  font-family: 'NORD-Regular';
+  src: url('/fonts/NORD-Regular.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'NORD-Medium';
+  src: url('/fonts/NORD-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'NORD-Bold';
+  src: url('/fonts/NORD-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'NORD-Light';
+  src: url('/fonts/NORD-Light.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'NORD-Book';
+  src: url('/fonts/NORD-Book.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'NORD-Black';
+  src: url('/fonts/NORD-Black.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'NORD-Thin';
+  src: url('/fonts/NORD-Thin.otf') format('opentype');
+  font-weight: 100;
+  font-style: normal;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Smooth Fade-In Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 1s ease-out forwards;
+}
+
+.animate-fade-in-down {
+  animation: fadeInDown 0.8s ease-out forwards;
+}
+
+/* Animation Delays */
+.animation-delay-200 {
+  animation-delay: 0.2s;
+}
+
+.animation-delay-400 {
+  animation-delay: 0.4s;
+}
+
+.animation-delay-600 {
+  animation-delay: 0.6s;
+}
+
+.animation-delay-800 {
+  animation-delay: 0.8s;
+}
+
+/* Navigation Item Hover Effects */
+.nav-item {
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-item::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #f5b301 0%, rgba(245, 179, 1, 0.5) 100%);
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-item:hover {
+  color: #f5b301;
+  transform: translateY(-2px);
+}
+
+.nav-item:hover::after {
+  width: 100%;
+}
+
+/* Primary CTA Button (Gold) */
+.cta-button-primary {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(245, 179, 1, 0.2);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cta-button-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cta-button-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(245, 179, 1, 0.4);
+  background: #ffbf00;
+}
+
+.cta-button-primary:hover::before {
+  left: 100%;
+}
+
+.cta-button-primary:active {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(245, 179, 1, 0.3);
+}
+
+/* Secondary CTA Button (Transparent) */
+.cta-button-secondary {
+  position: relative;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cta-button-secondary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.1);
+  opacity: 0;
+  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cta-button-secondary:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.cta-button-secondary:hover::before {
+  opacity: 1;
+}
+
+.cta-button-secondary:active {
+  transform: translateY(-1px);
+}
+
+/* Navbar CTA Button */
+.nav-cta-button {
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-cta-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(245, 179, 1, 0.15);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.nav-cta-button:hover {
+  border-color: rgba(245, 179, 1, 0.8);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(245, 179, 1, 0.2);
+}
+
+.nav-cta-button:hover::before {
+  opacity: 1;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Service Card Hover Effects */
+.service-card {
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  border-radius: 0px;
+  overflow: hidden;
+}
+
+.service-card:hover {
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  transform: translateY(-8px);
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(245, 179, 1, 0.1) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.service-card:hover::before {
+  opacity: 1;
+}
+
+/* Stats Card Hover Effects */
+.stats-card {
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.stats-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(245, 179, 1, 0.1) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+
+.stats-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(245, 179, 1, 0.3);
+  box-shadow: 0 10px 30px rgba(245, 179, 1, 0.15);
+}
+
+.stats-card:hover::before {
+  opacity: 1;
+}
+
+/* Credential Card Hover Effects */
+.credential-card {
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.credential-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(245, 179, 1, 0.05), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.credential-card:hover {
+  border-color: rgba(245, 179, 1, 0.4);
+  transform: translateX(5px);
+  box-shadow: -5px 0 20px rgba(245, 179, 1, 0.1);
+}
+
+.credential-card:hover::before {
+  transform: translateX(100%);
+}
+
+/* Project Card Hover Effects */
+.project-card {
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.project-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(245, 179, 1, 0.15) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.project-card:hover {
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+  transform: translateY(-8px);
+}
+
+.project-card:hover::before {
+  opacity: 1;
+}
+
+/* View All Button */
+.view-all-button {
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.view-all-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 27, 51, 0.05);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.view-all-button:hover {
+  border-color: rgba(11, 27, 51, 1);
+  box-shadow: 0 4px 15px rgba(11, 27, 51, 0.15);
+  transform: translateY(-2px);
+}
+
+.view-all-button:hover::before {
+  transform: scaleX(1);
+}
+
+.view-all-button:active {
+  transform: translateY(0);
+}
+
+/* Video Play Button */
+.video-play-button {
+  cursor: pointer;
+  position: relative;
+}
+
+.video-play-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.1);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.video-play-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(245, 179, 1, 0.8);
+  box-shadow: 0 0 30px rgba(245, 179, 1, 0.3), 0 8px 25px rgba(0, 0, 0, 0.4);
+  transform: translateY(-3px) scale(1.02);
+}
+
+.video-play-button:hover::before {
+  opacity: 1;
+}
+
+.video-play-button:active {
+  transform: translateY(-1px) scale(1);
+}
+
+/* Ping Animation for Play Icon */
+@keyframes ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  75%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.animate-ping {
+  animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Process Section */
+.process-step {
+  position: relative;
+}
+
+.process-step:hover .process-badge {
+  background: rgba(245, 179, 1, 0.15);
+  transform: scale(1.1) rotate(12deg);
+  box-shadow: 0 8px 20px rgba(245, 179, 1, 0.3);
+}
+
+.process-badge {
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Contact Section */
+.contact-phone-button {
+  position: relative;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.contact-phone-button:hover {
+  background: #1a2842;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(11, 19, 32, 0.3);
+}
+
+.contact-schedule-button {
+  position: relative;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.contact-schedule-button:hover {
+  background: rgba(11, 19, 32, 0.1);
+  border-color: rgba(11, 19, 32, 0.8);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(11, 19, 32, 0.15);
+}
+
+.contact-submit-button {
+  position: relative;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.contact-submit-button:hover {
+  background: #d99f01;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(245, 179, 1, 0.4);
+}
+
+.contact-submit-button:active {
+  transform: translateY(-1px);
+}
+
+.form-input-wrapper {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.form-input-wrapper:hover {
+  border-color: rgba(245, 179, 1, 0.5);
+}
+
+.form-input-wrapper:focus-within {
+  border-color: #f5b301;
+  background: white;
+  box-shadow: 0 4px 12px rgba(245, 179, 1, 0.15);
+}
+
+/* Footer Section */
+.footer-link {
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.footer-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #f5b301;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.footer-link:hover::after {
+  width: 100%;
+}
+
+.footer-social-link {
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.footer-social-link:hover {
+  transform: translateX(4px);
+}
+
+/* Global Section Consistency */
+section {
+  scroll-margin-top: 80px;
+}
+
+/* Premium Hover Effects */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Scroll-triggered fade-in with stagger */
+.scroll-fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.scroll-fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Premium shadow effects */
+.premium-shadow {
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+}
+
+.premium-shadow-hover {
+  transition: box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.premium-shadow-hover:hover {
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+}
+
+/* Smooth image loading */
+img {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+/* Selection styling */
+::selection {
+  background-color: rgba(245, 179, 1, 0.3);
+  color: #0b1320;
+}
+
+::-moz-selection {
+  background-color: rgba(245, 179, 1, 0.3);
+  color: #0b1320;
+}
