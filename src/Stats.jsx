@@ -89,6 +89,7 @@ export default function Stats() {
 
   return (
     <section
+      id="about"
       ref={sectionRef}
       className="relative w-full bg-gradient-to-b from-[#0b1320] to-[#0b1e3c] py-16 sm:py-20 lg:py-[110px] px-4 sm:px-6 lg:px-8 overflow-hidden"
     >

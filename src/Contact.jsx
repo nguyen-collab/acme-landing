@@ -75,11 +75,12 @@ export default function Contact() {
 
   return (
     <section
+      id="contact"
       ref={sectionRef}
       className="relative w-full bg-[#f7fafc] py-16 sm:py-20 lg:py-[125px] px-4 sm:px-6 lg:px-[242px] overflow-hidden"
     >
-      <div className="max-w-[1920px] mx-auto">
-        <div className="flex flex-col lg:flex-row gap-10 lg:gap-[76px] items-start">
+      <div className="max-w-[1920px] mx-auto flex flex-col justify-center">
+        <div className="flex flex-col lg:flex-row gap-10 lg:gap-[76px] items-center justify-center">
           {/* Left Column - Info */}
           <div
             className={`flex flex-col gap-8 sm:gap-10 lg:gap-[60px] w-full lg:w-[651px] transition-all duration-1000 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-12'}`}

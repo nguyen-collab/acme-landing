@@ -25,7 +25,7 @@ export default function Services() {
   ];
 
   return (
-    <section className="relative w-full bg-white py-20 sm:py-24 lg:py-[125px] px-4 sm:px-6 lg:px-10">
+    <section id="services" className="relative w-full bg-white py-20 sm:py-24 lg:py-[125px] px-4 sm:px-6 lg:px-10">
       <div className="max-w-[1920px] mx-auto flex flex-col items-center justify-center">
         {/* Section Header */}
         <div className="flex flex-col items-center mb-10 sm:mb-12 lg:mb-[50px] animate-fade-in opacity-0 animation-delay-200">

@@ -49,7 +49,7 @@ export default function Footer() {
       {/* Main Footer Content */}
       <div className="bg-[#0b1320] px-4 sm:px-6 lg:px-[242px] py-16 sm:py-20 lg:py-[125px]">
         <div className="max-w-[1920px] mx-auto">
-          <div className="max-w-[1435px] flex flex-col gap-12 sm:gap-16 lg:gap-[73px]">
+          <div className="max-w-[1435px] mx-auto flex flex-col gap-12 sm:gap-16 lg:gap-[73px]">
             {/* Top Section */}
             <div className="flex flex-col lg:flex-row gap-10 sm:gap-12 lg:gap-[272px]">
               {/* Company Info */}
