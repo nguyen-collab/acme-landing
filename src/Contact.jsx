@@ -101,7 +101,7 @@ export default function Contact() {
             <div className="flex flex-col sm:flex-row gap-4 sm:gap-[22px] items-stretch sm:items-center">
               {/* Phone Button */}
               <button className="contact-phone-button bg-[#0b1320] flex items-center justify-center gap-[10px] px-[35px] sm:px-[40px] py-[20px] sm:py-[24px] h-[60px] sm:h-[66px] transition-all duration-400 group">
-                <img src="/assets/icon-phone.svg" alt="" className="w-[18px] h-[18px] sm:w-[20px] sm:h-[20px] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12" />
+                <img src="/assets/icon-phone-1.svg" alt="" className="w-[18px] h-[18px] sm:w-[20px] sm:h-[20px] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12" />
                 <span className="text-white text-[14px] sm:text-[15px] font-['Instrument_Sans',sans-serif] font-bold tracking-[1.5px]" style={{ fontVariationSettings: "'wdth' 100" }}>
                   (555) 123-4567
                 </span>
@@ -149,9 +149,7 @@ export default function Contact() {
                     <div className="form-input-wrapper flex-1 bg-[#f7fafc] border border-[#e2e8f0] border-solid px-[18px] sm:px-[21px] py-[16px] sm:py-[18px] transition-all duration-300">
                       <div className="flex items-center gap-[15px] sm:gap-[17px]">
                         <img src="/assets/icon-user.svg" alt="" className="w-[22px] h-[22px] sm:w-[24px] sm:h-[24px]" />
-                        <div className="h-[18px] sm:h-[20px] w-0 relative">
-                          <img src="/assets/icon-divider-vertical.svg" alt="" className="absolute inset-[0_-0.5px] w-0 h-full" />
-                        </div>
+                        <div className="h-[18px] sm:h-[20px] w-px bg-[#0B1320] opacity-30 shrink-0" />
                         <input
                           type="text"
                           name="name"
@@ -169,9 +167,7 @@ export default function Contact() {
                     <div className="form-input-wrapper flex-1 bg-[#f7fafc] border border-[#e2e8f0] border-solid px-[18px] sm:px-[21px] py-[16px] sm:py-[18px] transition-all duration-300">
                       <div className="flex items-center gap-[15px] sm:gap-[17px]">
                         <img src="/assets/icon-mail.svg" alt="" className="w-[22px] h-[22px] sm:w-[24px] sm:h-[24px]" />
-                        <div className="h-[18px] sm:h-[20px] w-0 relative">
-                          <img src="/assets/icon-divider-vertical.svg" alt="" className="absolute inset-[0_-0.5px] w-0 h-full" />
-                        </div>
+                        <div className="h-[18px] sm:h-[20px] w-px bg-[#0B1320] opacity-30 shrink-0" />
                         <input
                           type="email"
                           name="email"
@@ -189,13 +185,11 @@ export default function Contact() {
                   {/* Row 2: Phone & Project Type */}
                   <div className="flex flex-col sm:flex-row gap-4 sm:gap-5 lg:gap-[20px]">
                     {/* Phone Input */}
-                    <div className="form-input-wrapper flex-1 bg-[#f7fafc] border border-[#e2e8f0] border-solid px-[18px] sm:px-[21px] py-[16px] sm:py-[18px] transition-all duration-300">
+                    <div className="form-input-wrapper flex-1 min-w-0 bg-[#f7fafc] border border-[#e2e8f0] border-solid px-[18px] sm:px-[21px] py-[16px] sm:py-[18px] transition-all duration-300">
                       <div className="flex items-center gap-[15px] sm:gap-[17px]">
-                        <img src="/assets/icon-phone.svg" alt="" className="w-[22px] h-[22px] sm:w-[24px] sm:h-[24px]" />
-                        <div className="h-[18px] sm:h-[20px] w-0 relative">
-                          <img src="/assets/icon-divider-vertical.svg" alt="" className="absolute inset-[0_-0.5px] w-0 h-full" />
-                        </div>
-                        <span className="text-[#0b1320] text-[16px] sm:text-[18px] font-['Instrument_Sans',sans-serif] font-medium leading-[32px] opacity-25" style={{ fontVariationSettings: "'wdth' 100" }}>
+                        <img src="/assets/icon-phone.svg" alt="" className="w-[22px] h-[22px] sm:w-[24px] sm:h-[24px] shrink-0" />
+                        <div className="h-[18px] sm:h-[20px] w-px bg-[#0B1320] opacity-30 shrink-0" />
+                        <span className="text-[#0b1320] text-[16px] sm:text-[18px] font-['Instrument_Sans',sans-serif] font-medium leading-[32px] opacity-25 shrink-0" style={{ fontVariationSettings: "'wdth' 100" }}>
                           +1&nbsp;
                         </span>
                         <input
@@ -205,25 +199,25 @@ export default function Contact() {
                           value={formData.phone}
                           onChange={handleInputChange}
                           required
-                          className="flex-1 bg-transparent text-[#0b1320] text-[16px] sm:text-[18px] font-['Instrument_Sans',sans-serif] font-medium leading-[32px] placeholder:opacity-25 focus:outline-none"
+                          className="flex-1 min-w-0 bg-transparent text-[#0b1320] text-[16px] sm:text-[18px] font-['Instrument_Sans',sans-serif] font-medium leading-[32px] placeholder:opacity-25 focus:outline-none"
                           style={{ fontVariationSettings: "'wdth' 100" }}
                         />
                       </div>
                     </div>
 
                     {/* Project Type Dropdown */}
-                    <div ref={dropdownRef} className="form-input-wrapper flex-1 bg-[#f7fafc] border border-[#e2e8f0] border-solid px-[18px] sm:px-[21px] py-[16px] sm:py-[18px] relative transition-all duration-300 cursor-pointer"
+                    <div
+                      ref={dropdownRef}
+                      className="form-input-wrapper flex-1 min-w-0 bg-[#f7fafc] border border-[#e2e8f0] border-solid px-[18px] sm:px-[21px] py-[16px] sm:py-[18px] relative transition-all duration-300 cursor-pointer"
                       onClick={() => setIsDropdownOpen(!isDropdownOpen)}
                     >
                       <div className="flex items-center gap-[15px] sm:gap-[17px]">
-                        <img src="/assets/icon-demolition.svg" alt="" className="w-[22px] h-[22px] sm:w-[24px] sm:h-[24px]" />
-                        <div className="h-[18px] sm:h-[20px] w-0 relative">
-                          <img src="/assets/icon-divider-vertical.svg" alt="" className="absolute inset-[0_-0.5px] w-0 h-full" />
-                        </div>
-                        <span className={`flex-1 text-[16px] sm:text-[18px] font-['Instrument_Sans',sans-serif] font-medium leading-[32px] ${formData.projectType ? 'text-[#0b1320] opacity-90' : 'text-[#0b1320] opacity-75'}`} style={{ fontVariationSettings: "'wdth' 100" }}>
+                        <img src="/assets/icon-tanker-truck.svg" alt="" className="w-[22px] h-[22px] sm:w-[24px] sm:h-[24px] shrink-0" />
+                        <div className="h-[18px] sm:h-[20px] w-px bg-[#0B1320] opacity-30 shrink-0" />
+                        <span className={`flex-1 min-w-0 text-[16px] sm:text-[18px] font-['Instrument_Sans',sans-serif] font-medium leading-[32px] ${formData.projectType ? 'text-[#0b1320] opacity-90' : 'text-[#0b1320] opacity-75'}`} style={{ fontVariationSettings: "'wdth' 100" }}>
                           {formData.projectType || 'Project Type'}
                         </span>
-                        <div className="flex items-center justify-center w-[18px] sm:w-[20px] h-[18px] sm:h-[20px]">
+                        <div className="flex items-center justify-center w-[18px] sm:w-[20px] h-[18px] sm:h-[20px] shrink-0">
                           <div className={`rotate-90 transition-transform duration-300 ${isDropdownOpen ? 'rotate-[270deg]' : 'rotate-90'}`}>
                             <img src="/assets/icon-chevron-down.svg" alt="" className="w-[18px] sm:w-[20px] h-[18px] sm:h-[20px]" />
                           </div>

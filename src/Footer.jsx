@@ -164,13 +164,8 @@ export default function Footer() {
               className={`flex flex-col gap-5 sm:gap-6 lg:gap-[25px] transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
               style={{ transitionDelay: isVisible ? '0.5s' : '0s' }}
             >
-              {/* Divider */}
-              <div className="h-0 w-full relative">
-                <img src="/assets/divider-footer.svg" alt="" className="w-full" />
-              </div>
-
               {/* Copyright and License */}
-              <div className="flex flex-col md:flex-row gap-4 sm:gap-5 md:gap-8 lg:gap-[390px] items-start md:items-center text-white text-[13px] sm:text-[13.5px] lg:text-[14px] font-['Instrument_Sans',sans-serif] font-medium leading-[18px] sm:leading-[19px] lg:leading-[20px] opacity-75">
+              <div className="flex flex-col md:flex-row gap-4 justify-between items-start md:items-center text-white text-[13px] sm:text-[13.5px] lg:text-[14px] font-['Instrument_Sans',sans-serif] font-medium leading-[18px] sm:leading-[19px] lg:leading-[20px] opacity-75">
                 <p style={{ fontVariationSettings: "'wdth' 100" }}>
                   © 2026 ACME Amalgamated Construction Services Corp . All rights reserved.
                 </p>
